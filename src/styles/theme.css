@@ -1,0 +1,86 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 14px;
+  
+  /* Light theme colors */
+  --background: #F5F2EE;
+  --surface: #EDEAE5;
+  --card: #FAF8F5;
+  --card-hover: #FFFFFF;
+  --border: #D9D4CD;
+  --border-subtle: #E8E4DF;
+  --foreground: #2C2825;
+  --secondary: #7A746D;
+  --placeholder: #B0A99F;
+  --toggle-track-off: #D9D4CD;
+  --toggle-thumb: #FAF8F5;
+  --toggle-track-on: #2C2825;
+  
+  /* Mood colors - light theme */
+  --mood-great: #C8C0B4;
+  --mood-good: #D4CEC8;
+  --mood-okay: #E2DED9;
+  --mood-meh: #BDB8B2;
+  --mood-rough: #A8A29B;
+}
+
+.dark {
+  /* Dark theme colors */
+  --background: #1A1917;
+  --surface: #222120;
+  --card: #2A2826;
+  --card-hover: #323030;
+  --border: #3D3B38;
+  --border-subtle: #2E2C2A;
+  --foreground: #E8E4DF;
+  --secondary: #8A847D;
+  --placeholder: #5A5550;
+  --toggle-track-off: #3D3B38;
+  --toggle-thumb: #E8E4DF;
+  --toggle-track-on: #E8E4DF;
+  
+  /* Mood colors - dark theme */
+  --mood-great: #4A4642;
+  --mood-good: #3E3B38;
+  --mood-okay: #333130;
+  --mood-meh: #2E2C2A;
+  --mood-rough: #555250;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-placeholder: var(--placeholder);
+  --color-toggle-track-off: var(--toggle-track-off);
+  --color-toggle-thumb: var(--toggle-thumb);
+  --color-toggle-track-on: var(--toggle-track-on);
+  --color-mood-great: var(--mood-great);
+  --color-mood-good: var(--mood-good);
+  --color-mood-okay: var(--mood-okay);
+  --color-mood-meh: var(--mood-meh);
+  --color-mood-rough: var(--mood-rough);
+}
+
+@layer base {
+  * {
+    @apply outline-none;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  html {
+    font-size: 14px;
+  }
+}
