@@ -1,5 +1,7 @@
 # quietly
 
+> **Developer:** Sofa Sideris · [GitHub](https://github.com/sideris-hub) · [Telegram: @siderisSA](https://t.me/siderisSA) · [More projects](https://sideris-hub.github.io/)
+
 a minimal tool for tasks and moods. no noise, no clutter.
 
 ---
@@ -36,8 +38,8 @@ everything is stored locally in your browser. no accounts, no servers, no tracki
 ## run locally
 
 ```sh
-git clone https://github.com/sofisideris-cmd/quietly.git
-cd quietly
+git clone https://github.com/sideris-hub/quetly.git
+cd quetly
 npm install
 npm run dev
 ```
