@@ -1,18 +1,33 @@
-
-  <!DOCTYPE html>
-  <html lang="en">
-    <head>
-      <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="description" content="quietly — a minimal kanban board and mood tracker" />
-      <title>quietly</title>
-      <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='none' stroke='%232C2825' stroke-width='2'/><path d='M10 18 Q16 22 22 18' fill='none' stroke='%232C2825' stroke-width='2' stroke-linecap='round'/><circle cx='11' cy='13' r='1.5' fill='%232C2825'/><circle cx='21' cy='13' r='1.5' fill='%232C2825'/></svg>" />
-      <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>
-    </head>
-
-    <body>
-      <div id="root"></div>
-      <script type="module" src="/src/main.tsx"></script>
-    </body>
-  </html>
-  
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A small board for tasks and a calendar for moods, drawn in pencil. No account, everything stays in your browser." />
+    <meta name="theme-color" content="#F5F2EE" />
+    <link rel="canonical" href="https://sideris-hub.github.io/quietly/" />
+    <meta property="og:site_name" content="quietly" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="quietly: tasks and moods" />
+    <meta property="og:description" content="A small board for tasks and a calendar for moods, drawn in pencil." />
+    <meta property="og:url" content="https://sideris-hub.github.io/quietly/" />
+    <meta property="og:image" content="https://sideris-hub.github.io/quietly/cover.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="The mood calendar of quietly with pencil-shaded days" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>quietly: tasks and moods</title>
+    <script>
+      // set the theme before the first paint
+      try {
+        var t = localStorage.getItem('quietly-theme')
+        document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

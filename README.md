@@ -2,63 +2,57 @@
 
 > **Developer:** Sofa Sideris · [GitHub](https://github.com/sideris-hub) · [Telegram: @siderisSA](https://t.me/siderisSA) · [More projects](https://sideris-hub.github.io/)
 
-a minimal tool for tasks and moods. no noise, no clutter.
+[![A month of moods, each day shaded in pencil](public/cover.png)](https://sideris-hub.github.io/quietly/)
 
----
+**[Open quietly →](https://sideris-hub.github.io/quietly/)**
 
-## what it does
+A small board for tasks and a calendar for moods. It looks like a markdown file someone has been drawing on. No account and no server: everything stays in your browser.
 
-**kanban** — three columns (to do / in progress / done). click a card to edit it inline, drag it to move between columns, click the trash icon to delete.
+## Kanban
 
-**mood tracker** — a full-month calendar. click any day to log how you felt and leave a short note. navigate between months with ← →.
+Three columns: to do, in progress, done. Click the box to move a task on, click the text to change it, or drag the card with a mouse, a finger or the keyboard. A deleted task can be brought back for a few seconds.
 
-everything is stored locally in your browser. no accounts, no servers, no tracking.
+| Light | Dark |
+|---|---|
+| ![Board, light theme](docs/kanban-light.png) | ![Board, dark theme](docs/kanban-dark.png) |
 
----
+## Mood
 
-## design
+Pick one of five faces for the day and leave a note. The harder the day, the denser the pencil, so the whole month reads at a glance without any colour.
 
-- monospace font (IBM Plex Mono) — feels like markdown
-- muted warm palette — no bright colors, just greys and beiges
-- light and dark theme — toggle with the sun/moon switch in the top right
-- soft spring animations — cards pop in, drag with inertia, transitions breathe
+| Light | Dark |
+|---|---|
+| ![Mood calendar, light theme](docs/mood-light.png) | ![Mood calendar, dark theme](docs/mood-dark.png) |
 
----
+Soft sounds are off until you turn them on.
 
-## stack
+## Run locally
 
-- [React 18](https://react.dev) + [TypeScript](https://www.typescriptlang.org)
-- [Vite 6](https://vitejs.dev)
-- [@dnd-kit](https://dndkit.com) — drag and drop
-- [Motion](https://motion.dev) — animations
-- `localStorage` — persistence
-
----
-
-## run locally
+Requires Node.js 22.18+ and pnpm 9.
 
 ```sh
-git clone https://github.com/sideris-hub/quetly.git
-cd quetly
-npm install
-npm run dev
+pnpm install
+pnpm dev
+pnpm typecheck
+pnpm test
+pnpm build      # static site in dist/, works on any static host
 ```
 
-open [http://localhost:5173](http://localhost:5173)
+## How it works
 
----
-
-## build
-
-```sh
-npm run build
+```
+src/App.tsx        header, theme, sound and view switches
+src/Board.tsx      the board: cards, drag and drop, undo
+src/Calendar.tsx   the day page and the month
+src/Pencil.tsx     faces, pencil shading and tally marks, all SVG
+src/tasks.ts       moving tasks around, reading saved ones
+src/moods.ts       dates, saved months, counting
+src/sound.ts       sounds made with Web Audio, no files
+src/style.css      all styles and animations
 ```
 
-output goes to `dist/` — deploy anywhere.
+React, TypeScript, Vite and dnd-kit. Clearing the browser data clears the board and the moods too.
 
----
+## License
 
-## license
-
-mit
-# quetly
+[MIT](LICENSE)
