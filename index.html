@@ -25,8 +25,14 @@
         document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
       } catch (e) {}
     </script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "quietly", "applicationCategory": "ProductivityApplication", "operatingSystem": "Any", "inLanguage": "en", "description": "A small board for tasks and a calendar for moods, drawn in pencil. No account, everything stays in your browser.", "url": "https://sideris-hub.github.io/quietly/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "@id": "https://sideris-hub.github.io/#sofa", "name": "Sofa Sideris", "url": "https://sideris-hub.github.io/"}}</script>
   </head>
   <body>
+    <noscript>
+      <h1>quietly: tasks and moods</h1>
+      <p>A small board for tasks and a calendar for moods, drawn in pencil. No account, everything stays in your browser.</p>
+      <p>It needs JavaScript to run. Made by <a href="https://sideris-hub.github.io/">Sofa Sideris</a>.</p>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
