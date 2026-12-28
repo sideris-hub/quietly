@@ -55,4 +55,4 @@ React, TypeScript, Vite and dnd-kit. Clearing the browser data clears the board 
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Licenses of the libraries and the font: [licenses.txt](public/licenses.txt).
